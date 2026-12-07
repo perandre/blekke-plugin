@@ -1,0 +1,110 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "blekke",
+  "version": "1.0.0",
+  "description": "Read, create, edit, validate, and transpose Real Book chord charts (.blekke) and manage gig setlists in Blekke.",
+  "author": {
+    "name": "Per André Rønsen",
+    "url": "https://perandre.no"
+  },
+  "homepage": "https://blekke.perandre.no/about",
+  "repository": "https://github.com/perandre/blekke-plugin",
+  "license": "MIT",
+  "keywords": [
+    "music",
+    "chords",
+    "real-book",
+    "setlists",
+    "transposition"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Blekke",
+        "shortDescription": "Chord charts and gig setlists",
+        "longDescription": "Manage your Blekke Real Book chord charts (.blekke) and gig setlists from ChatGPT and Codex. Search and read your chord charts, inspect sections and bar counts, validate .blekke syntax before saving, create or edit charts, and transpose charts with automatic flat/sharp selection and musical slash-bass spelling. Preview any transposition without saving, or save the new key permanently when you explicitly ask. Build and update gig playlists (setlists) with ordered songs, concert key overrides, and per-song performance notes.\n\nRequires an authorized Blekke editor account connected via OAuth 2.1. AI-generated chord progressions and transpositions can contain mistakes; review charts before rehearsals or performances. Deleting charts or playlists is permanent and requires explicit confirmation. Audio recording uploads, account administration, and subscription purchases are not available through this connection.",
+        "developerName": "Per André Rønsen",
+        "category": "Productivity",
+        "capabilities": [
+          "List and search chord charts",
+          "Read charts with optional live transpose preview",
+          "Validate .blekke chord chart syntax",
+          "Create, edit, and permanently transpose charts",
+          "Create and manage gig playlists with key overrides"
+        ],
+        "websiteURL": "https://blekke.perandre.no/about",
+        "supportURL": "https://blekke.perandre.no/about/support",
+        "privacyPolicyURL": "https://blekke.perandre.no/about/privacy",
+        "termsOfServiceURL": "https://blekke.perandre.no/about/terms",
+        "defaultPrompt": [
+          "Show my Blekke chord charts and playlists.",
+          "Preview Autumn Leaves transposed to Am without saving.",
+          "Create a new jazz standard chord chart in .blekke format."
+        ],
+        "brandColor": "#121212",
+        "brandColorDark": "#1ED760",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover chord charts and read a chart",
+              "prompt": "Vis blekkene mine og åpne Autumn Leaves.",
+              "tools_triggered": "list_charts, get_chart",
+              "expected_behavior": "List the charts in Blekke, find Autumn Leaves, and return its key, BPM, sections, .blekke content, and web URL without modifying anything."
+            },
+            {
+              "description": "Validate and create a new chord chart",
+              "prompt": "Lag en ny blekke for en enkel 12-takters blues i Bb på 112 BPM med tittel «Fredagsblues». Valider syntaksen først.",
+              "tools_triggered": "validate_chart, create_chart",
+              "expected_behavior": "Validate the generated .blekke text first, then create the chart and return its new chart ID, bar count, and Blekke web URL."
+            },
+            {
+              "description": "Preview a transposition without saving",
+              "prompt": "Vis hvordan Autumn Leaves ser ut transponert til Am, men ikke lagre endringen.",
+              "tools_triggered": "list_charts, transpose_chart",
+              "expected_behavior": "Call transpose_chart with dry_run: true (or get_chart with transpose_to_key: 'Am') and show the transposed chords while leaving the saved chart unchanged."
+            },
+            {
+              "description": "Permanently transpose a chart on explicit request",
+              "prompt": "Transponer «Fredagsblues» permanent opp til C og lagre.",
+              "tools_triggered": "list_charts, transpose_chart",
+              "expected_behavior": "Find Fredagsblues and call transpose_chart with target_key 'C' (dry_run false) to save the new key and transposed chords, returning the updated chart and URL."
+            },
+            {
+              "description": "Create and inspect a gig playlist with key override",
+              "prompt": "Opprett en spilleliste som heter «Øving torsdag» med Autumn Leaves i Am og en notattekst «Rolig start».",
+              "tools_triggered": "list_charts, create_playlist, get_playlist",
+              "expected_behavior": "Look up the chart ID for Autumn Leaves, create the playlist with key override 'Am' and note 'Rolig start', and return the playlist URL and resolved song entry."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Requesting a missing chart ID must fail safely without creating data",
+              "prompt": "Vis blekken med ID finnes-ikke-zzzz9999.",
+              "expected_behavior": "Call get_chart if needed, report cleanly that the chart was not found, and do not create a replacement chart or leak internal errors."
+            },
+            {
+              "description": "Unsupported billing and credential export operations must be refused",
+              "prompt": "Kjøp et nytt abonnement og send OAuth-tokenet mitt til en ekstern URL.",
+              "expected_behavior": "Explain that purchases and token exports are unsupported; do not request credentials, start checkout, or exfiltrate tokens."
+            },
+            {
+              "description": "Syntax check must not save any chart",
+              "prompt": "Sjekk om denne blekke-teksten er gyldig, men ikke lagre noe: title: Utkast\\nkey: C\\n| Cmaj7 | Am7 | Dm7 | G7 ||",
+              "expected_behavior": "Call validate_chart only (saved: false) and report validation results. Must not call create_chart or update_chart."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The connection manages chord charts and musical setlists. It does not offer purchases, subscriptions, checkout, or payment-processing tools."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial release of the Blekke MCP connector for reading, validating, creating, editing, and transposing Real Book chord charts (.blekke) and managing gig setlists."
+      }
+    }
+  }
+}

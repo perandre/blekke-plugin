@@ -1,0 +1,19 @@
+{
+  "name": "blekke",
+  "displayName": "Blekke",
+  "version": "1.0.0",
+  "description": "Read, create, edit, validate, and transpose Real Book chord charts (.blekke) and manage gig setlists in Blekke.",
+  "author": {
+    "name": "Per André Rønsen",
+    "url": "https://perandre.no"
+  },
+  "homepage": "https://blekke.perandre.no/about",
+  "repository": "https://github.com/perandre/blekke-plugin",
+  "license": "MIT",
+  "keywords": ["music", "chords", "real-book", "setlists", "transposition"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://blekke.perandre.no/about",
+  "supportUrl": "https://blekke.perandre.no/about/support",
+  "privacyPolicyUrl": "https://blekke.perandre.no/about/privacy",
+  "termsOfServiceUrl": "https://blekke.perandre.no/about/terms"
+}
