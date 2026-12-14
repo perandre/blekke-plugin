@@ -2,7 +2,7 @@
   "mcpServers": {
     "blekke": {
       "type": "http",
-      "url": "https://blekke.perandre.no/mcp"
+      "url": "https://blekke.app/mcp"
     }
   }
 }

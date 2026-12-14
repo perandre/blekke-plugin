@@ -1,40 +1,28 @@
-# Blekke plugin
+# Blekke
 
-Manifests for the [Blekke](https://blekke.perandre.no/about) connector, for
-Claude and for ChatGPT/Codex. The server itself is hosted at
-`https://blekke.perandre.no/mcp` and is part of
-[`perandre/blekke`](https://github.com/perandre/blekke).
+Blekke keeps your Real Book style chord charts and gig setlists. This plugin
+connects Claude to your Blekke library, so you can ask Claude to find and read
+your charts, check chart text before saving it, write a new chart or change an
+existing one, and transpose a chart to another key with sensible flats, sharps
+and bass notes. You can preview a transposition without changing anything, and
+keep it only when you ask. Claude can also build and update setlists for a gig,
+with the songs in order, a concert key for each song and short performance
+notes. Deleting a chart or a setlist is permanent, so Claude asks you first.
 
-| File | Read by |
-| --- | --- |
-| `.claude-plugin/plugin.json`, `.mcp.json` | Claude |
-| `plugin.json` | ChatGPT / Codex (agent-plugins.org); `mcp.json` is generated when packaging |
+## Account and sign-in
 
-Both point at the same MCP endpoint, which authenticates with OAuth 2.1
-(PKCE `S256`, dynamic client registration, scope `blekke:charts`). You need an
-authorized Blekke editor account.
+You sign in with your email address when you connect. Blekke sends a one-time
+link and code, and a new address gets a free Blekke account. The connection
+reaches only your own library and the public Blekke library. You can disconnect
+it at any time, in Claude or in your Blekke profile.
 
-## Install
+## What it sends where
 
-**Claude** — add the remote connector `https://blekke.perandre.no/mcp` in Settings → Connectors, or install from the plugin directory.
+Claude talks to Blekke's server at blekke.app over an authorized connection.
+Blekke does not pass your requests on to any other AI model. Chord charts that
+Claude writes or transposes can contain mistakes, so look them over before a
+rehearsal or a gig. Audio upload and analysis, billing and account settings are
+not part of this connection.
 
-**Claude Code**
-```
-/plugin marketplace add perandre/blekke-plugin
-/plugin install blekke@blekke-plugin
-```
-
-## Tools
-
-List and search chord charts, read charts with optional live transpose preview,
-validate `.blekke` syntax without saving, create and edit charts, transpose
-charts (preview or save permanently with smart flat/sharp and slash-bass
-spelling), and create, inspect, update, or delete gig playlists (setlists) with
-per-song concert key overrides and performance notes.
-
-## Packaging and submission
-
-`scripts/package-plugin.mjs` and `docs/plugin/submission.md` in
-[`perandre/blekke`](https://github.com/perandre/blekke) build the ChatGPT upload
-ZIP and document the review workflow. Point the script at a checkout of this
-repository.
+Blekke's about, support, privacy and terms pages are linked from this plugin's
+listing.

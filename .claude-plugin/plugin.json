@@ -7,13 +7,18 @@
     "name": "Per André Rønsen",
     "url": "https://perandre.no"
   },
-  "homepage": "https://blekke.perandre.no/about",
+  "homepage": "https://blekke.app/about",
   "repository": "https://github.com/perandre/blekke-plugin",
   "license": "MIT",
-  "keywords": ["music", "chords", "real-book", "setlists", "transposition"],
-  "icon": "./assets/icon.png",
-  "documentationUrl": "https://blekke.perandre.no/about",
-  "supportUrl": "https://blekke.perandre.no/about/support",
-  "privacyPolicyUrl": "https://blekke.perandre.no/about/privacy",
-  "termsOfServiceUrl": "https://blekke.perandre.no/about/terms"
+  "keywords": [
+    "music",
+    "chords",
+    "real-book",
+    "setlists",
+    "transposition"
+  ],
+  "documentationUrl": "https://blekke.app/about",
+  "supportUrl": "https://blekke.app/about/support",
+  "privacyPolicyUrl": "https://blekke.app/about/privacy",
+  "termsOfServiceUrl": "https://blekke.app/about/terms"
 }
