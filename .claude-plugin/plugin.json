@@ -1,7 +1,7 @@
 {
   "name": "blekke",
   "displayName": "Blekke",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read, create, edit, validate, and transpose Real Book chord charts (.blekke) and manage gig setlists in Blekke.",
   "author": {
     "name": "Per André Rønsen",
